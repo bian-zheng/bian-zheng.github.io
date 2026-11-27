@@ -6,37 +6,53 @@
   <meta name="description" content="Zheng Bian studies random dynamical systems and the dynamics of complex networks.">
   <title>Zheng Bian · Mathematics</title>
   <style>
-    :root { color-scheme: light; --ink: #172f2d; --link: #056459; --line: #b9c9bf; }
+    :root { color-scheme: light; color: #202721; background: #fff; }
     * { box-sizing: border-box; }
-    body { margin: 0; background: #faf9f4; color: var(--ink); font: 1.15rem/1.65 'STIX Two Text', Georgia, serif; }
-    main { max-width: 48rem; margin: auto; padding: clamp(3rem, 10vw, 7rem) 1.5rem; }
-    header { border-top: 3px solid var(--ink); padding-top: 2rem; }
-    h1 { margin: 0; font-weight: 500; font-size: clamp(3.5rem, 8vw, 5.5rem); line-height: 1.1; letter-spacing: -.04em; }
-    .chinese { display: inline-block; white-space: nowrap; font-size: .37em; letter-spacing: .06em; vertical-align: middle; }
-    p { max-width: 57ch; margin: 1rem 0; }
-    section { border-top: 1px solid var(--line); margin-top: 2.25rem; padding-top: 1.35rem; }
-    h2 { margin: 0; font: 600 1.05rem/1.4 'Inter', system-ui, sans-serif; }
-    a { color: var(--link); text-underline-offset: .18em; }
-    a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
-    cite { font-style: italic; }
+    body { margin: 0; font: 1.125rem/1.65 'STIX Two Text', Georgia, serif; }
+    main { width: min(48rem, calc(100% - 3rem)); margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) 0; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .35rem 1.5rem; }
+    h1 { margin: 0; font-size: clamp(2.6rem, 6vw, 3.8rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.15; }
+    h1 span { display: inline-block; font-size: .45em; letter-spacing: .04em; vertical-align: .12em; }
+    a { color: #255647; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    a:hover { color: #10291f; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .email, .profiles { font: .96rem/1.6 'Inter', system-ui, sans-serif; }
+    .portrait { display: block; width: 100%; height: auto; margin: 1.5rem 0; }
+    p { max-width: 63ch; margin: .65rem 0; }
+    .profiles { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .85rem; }
+    section { margin-top: 1.8rem; }
+    h2 { font-size: 1.4rem; font-weight: 500; line-height: 1.25; margin: 0 0 .35rem; }
+    .publication { margin-top: .35rem; }
+    .byline { font-size: .98rem; color: #49524c; margin-top: .2rem; }
+    @media (max-width: 36rem) {
+      main { width: calc(100% - 2.25rem); }
+      header { display: grid; }
+      .portrait { margin: 1.15rem 0; }
+    }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <h1>Zheng Bian <span class="chinese" lang="zh-Hans">卞政</span></h1>
-      <p>I am a mathematician at the University of São Paulo, currently on research leave at Imperial College London.</p>
-      <p><a href="mailto:zheng@bian-zheng.cn">zheng@bian-zheng.cn</a></p>
+      <h1>Zheng Bian <span lang="zh-Hans">卞政</span></h1>
+      <a class="email" href="mailto:zheng@bian-zheng.cn">zheng@bian-zheng.cn</a>
     </header>
+    <img class="portrait" src="zheng-bian.jpeg" width="1024" height="450" alt="Zheng Bian looking across a series of waterfalls.">
+    <p>I am an assistant professor in the <a href="https://www.ime.usp.br/map/docentes/">Department of Applied Mathematics at the University of São Paulo</a> and a postdoctoral research associate with the <a href="https://www.ma.ic.ac.uk/~mrasmuss/DynamIC/">DynamIC group at Imperial College London</a>.</p>
+    <nav class="profiles" aria-label="Research profiles">
+      <a href="https://www.researchgate.net/profile/Zheng-Bian-3">ResearchGate</a>
+      <a href="https://scholar.google.com/citations?user=mUjnohUAAAAJ">Google Scholar</a>
+      <a href="https://arxiv.org/a/0000-0001-5495-5919.html">arXiv</a>
+      <a href="https://orcid.org/0000-0001-5495-5919">ORCID</a>
+    </nav>
     <section aria-labelledby="research">
       <h2 id="research">Research</h2>
       <p>I study random dynamical systems and the dynamics of complex networks. One question I work on is how the many neighbours of a highly connected node shape its motion, and how far that motion departs from its average behaviour.</p>
     </section>
     <section aria-labelledby="publication">
       <h2 id="publication">Selected publication</h2>
-      <p><a href="https://doi.org/10.1007/s00220-025-05335-0">Mean-field and fluctuations for hub dynamics in heterogeneous random networks</a><br>
-      With Jeroen S. W. Lamb and Tiago Pereira.<br>
-      <cite>Communications in Mathematical Physics</cite> (2025). <a href="https://arxiv.org/abs/2408.11178">arXiv preprint</a></p>
+      <p class="publication"><a href="https://doi.org/10.1007/s00220-025-05335-0">Mean-field and fluctuations for hub dynamics in heterogeneous random networks</a></p>
+      <p class="byline">With Jeroen S. W. Lamb and Tiago Pereira. <cite>Communications in Mathematical Physics</cite> (2025). <a href="https://arxiv.org/abs/2408.11178">Preprint</a></p>
     </section>
   </main>
 </body>
