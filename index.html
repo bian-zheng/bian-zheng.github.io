@@ -5,96 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Zheng Bian studies random dynamical systems and the dynamics of complex networks.">
   <title>卞政 BIAN, Zheng · Mathematics</title>
-  <style>
-    @font-face {
-      font-family: 'Fandol Kai';
-      src: url('fandol-kai-name.woff2') format('woff2');
-      font-weight: 400;
-      font-display: swap;
-      unicode-range: U+535E, U+653F;
-    }
-    :root { color-scheme: light; color: #202721; background: #fff; --forest-green: #236333; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font: 1.125rem/1.65 'STIX Two Text', Georgia, serif; }
-    main { width: min(48rem, calc(100% - 3rem)); margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) 0; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .35rem 1.5rem; }
-    h1 { margin: 0; font-size: clamp(2.6rem, 6vw, 3.8rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.15; }
-    h1 span { display: inline-block; }
-    h1 [lang="zh-Hans"] { font-family: 'Fandol Kai', 'Kaiti SC', KaiTi, serif; font-weight: 400; letter-spacing: 0; }
-    a, a:visited { color: var(--forest-green); text-decoration-thickness: 1px; text-underline-offset: .2em; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    .email, .profiles { font: .96rem/1.6 'Inter', system-ui, sans-serif; }
-    .portrait { display: block; width: 100%; height: auto; margin: 1.5rem 0; }
-    p { max-width: 63ch; margin: .65rem 0; }
-    .profiles { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: .85rem; }
-    section { margin-top: 1.8rem; }
-    h2 { font-size: 1.4rem; font-weight: 500; line-height: 1.25; margin: 0 0 .35rem; }
-    .works { list-style: none; padding: 0; margin: .65rem 0 0; }
-    .works li + li { margin-top: 1rem; }
-    .works p { margin-bottom: 0; }
-    .byline { font-size: .98rem; color: #49524c; margin-top: .2rem; }
-    footer { margin-top: 2.5rem; font: .875rem/1.5 'Inter', system-ui, sans-serif; color: #49524c; }
-    @media (max-width: 36rem) {
-      main { width: calc(100% - 2.25rem); }
-      header { display: grid; }
-      .portrait { margin: 1.15rem 0; }
-    }
-  </style>
+  <link rel="stylesheet" href="site.css">
+  <script>
+    // Keep existing links to sections working after the move to separate pages.
+    const previousSections = new Map([
+      ['#publications', 'publications.html'],
+      ['#thesis', 'publications.html#thesis'],
+      ['#cv', 'cv.html']
+    ]);
+    const destination = previousSections.get(location.hash);
+    if (destination) location.replace(destination);
+  </script>
 </head>
 <body>
-  <main>
+  <div class="page">
     <header>
-      <h1><span lang="zh-Hans">卞政</span> <span>BIAN, Zheng</span></h1>
+      <h1 class="name"><span lang="zh-Hans">卞政</span> <span>BIAN, Zheng</span></h1>
       <span class="email">zheng at bian-zheng.cn</span>
     </header>
-    <img class="portrait" src="zheng-bian.jpeg" width="1024" height="450" alt="Zheng Bian looking across a series of waterfalls.">
-    <!-- Positions -->
-    <p>
-      I am an assistant professor in the <a href="https://www.ime.usp.br/map/docentes/">Department of Applied Mathematics at the University of São Paulo</a>.
-      I am currently on research leave from USP, working as a postdoctoral research associate with the <a href="https://www.ma.ic.ac.uk/~mrasmuss/DynamIC/">DynamIC group at Imperial College London</a>.
-    </p>
-    <!-- Research interests -->
-    <p>
-      I study random dynamical systems and the dynamics of complex networks.
-      One question I work on is how the many neighbours of a highly connected node shape its motion, and how far that motion departs from its average behaviour.
-    </p>
-    <nav class="profiles" aria-label="Research profiles">
-      <a href="https://scholar.google.com/citations?user=mUjnohUAAAAJ">Google Scholar</a>
-      <a href="https://arxiv.org/a/0000-0001-5495-5919.html">arXiv</a>
-      <a href="https://github.com/bian-zheng">GitHub</a>
-      <a href="https://orcid.org/0000-0001-5495-5919">ORCID</a>
-      <a href="https://www.researchgate.net/profile/Zheng-Bian-3">ResearchGate</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="./" aria-current="page">Home</a>
+      <a href="publications.html">Publications</a>
+      <a href="cv.html">CV</a>
     </nav>
-    <section aria-labelledby="publications">
-      <h2 id="publications">Publications</h2>
-      <ul class="works">
-        <li>
-          <a href="https://arxiv.org/abs/2611.13692v1">Similar visual tuning conceals different recovery dynamics in a model of macaque V1</a>
-          <p class="byline">With Xialei Huang, Qingyu Yan, and Zhuo-Cheng Xiao. arXiv preprint 2611.13692 (2026).</p>
-        </li>
-        <li>
-          <a href="https://arxiv.org/abs/2503.20035">The problem of infinite information flow</a>
-          <p class="byline">With Erik M. Bollt. To appear in <cite>SIAM Journal on Applied Dynamical Systems</cite>.</p>
-        </li>
-        <li>
-          <a href="https://doi.org/10.1007/s00220-025-05335-0">Mean-field and fluctuations for hub dynamics in heterogeneous random networks</a>
-          <p class="byline">With Jeroen S. W. Lamb and Tiago Pereira. <cite>Communications in Mathematical Physics</cite> 406, 170 (2025). <a href="https://arxiv.org/abs/2408.11178">Preprint</a></p>
-        </li>
-        <li id="thesis">
-          <a href="https://scholar.google.com/citations?view_op=view_citation&amp;user=mUjnohUAAAAJ&amp;citation_for_view=mUjnohUAAAAJ:d1gkVwhDpl0C">Rigorous mean-field dimensional reduction in heterogeneous network dynamics</a>
-          <p class="byline">PhD thesis, University of São Paulo (2024).</p>
-        </li>
-        <li>
-          <a href="https://doi.org/10.1063/5.0169628">Emergence of chaotic cluster synchronization in heterogeneous networks</a>
-          <p class="byline">With Rodrigo M. Corder, Tiago Pereira, and Antonio Montalbán. <cite>Chaos</cite> 33, 091103 (2023). <a href="https://arxiv.org/abs/2309.09974">Preprint</a></p>
-        </li>
-      </ul>
-    </section>
-    <section aria-labelledby="cv">
-      <h2 id="cv"><a href="cv.pdf">Curriculum vitae</a></h2>
-    </section>
+    <main>
+      <img class="portrait" src="zheng-bian.jpeg" width="1024" height="450" alt="Zheng Bian looking across a series of waterfalls.">
+      <!-- Positions -->
+      <p>
+        I am an assistant professor in the <a href="https://www.ime.usp.br/map/docentes/">Department of Applied Mathematics at the University of São Paulo</a>,
+        currently on research leave and working as a postdoctoral research associate with the <a href="https://www.ma.ic.ac.uk/~mrasmuss/DynamIC/">DynamIC group at Imperial College London</a>.
+      </p>
+      <!-- Research interests -->
+      <p>
+        I study dynamical systems, a field concerned with how things change over time and what stays the same.
+        My work lies at the intersection of random dynamical systems and network dynamics.
+        For example, how do the many neighbours of a highly connected node shape its motion, and how large are the fluctuations around its average behaviour?
+      </p>
+      <nav class="profiles" aria-label="Research profiles">
+        <a href="https://scholar.google.com/citations?user=mUjnohUAAAAJ">Google Scholar</a>
+        <a href="https://arxiv.org/a/0000-0001-5495-5919.html">arXiv</a>
+        <a href="https://github.com/bian-zheng">GitHub</a>
+        <a href="https://orcid.org/0000-0001-5495-5919">ORCID</a>
+        <a href="https://www.researchgate.net/profile/Zheng-Bian-3">ResearchGate</a>
+      </nav>
+    </main>
     <footer>Updated <time datetime="2026-11-27">27 November 2026</time></footer>
-  </main>
+  </div>
 </body>
 </html>
