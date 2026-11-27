@@ -35,7 +35,6 @@ main h1 { margin: 0 0 1.2rem; font-size: 2rem; font-weight: 500; line-height: 1.
 .works li + li { margin-top: 1.25rem; }
 .byline { font-size: .98rem; color: var(--muted); margin: .2rem 0 0; }
 .cv-link { margin: 0 0 1.2rem; }
-.cv-preview { width: 100%; height: clamp(28rem, 73vh, 60rem); display: block; border: 1px solid #dce3dd; }
 footer { color: var(--muted); margin-top: 2.5rem; font-size: .875rem; }
 @media (max-width: 36rem) {
   .page { width: calc(100% - 2.25rem); }
