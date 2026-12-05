@@ -23,6 +23,7 @@ a, a:visited { color: var(--forest-green); text-decoration-thickness: 1px; text-
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .email, nav, .cv-link, footer { font: .96rem/1.6 'Inter', system-ui, sans-serif; }
+.email { margin-inline-start: auto; }
 .site-nav { display: flex; gap: 1.6rem; margin: 1.4rem 0 1.65rem; border-bottom: 1px solid #dce3dd; }
 .site-nav a { display: inline-block; padding: .35rem 0 .5rem; margin-bottom: -1px; border-bottom: 2px solid transparent; text-decoration: none; }
 .site-nav a:hover { border-color: #a3baa8; }
@@ -38,6 +39,6 @@ main h1 { margin: 0 0 1.2rem; font-size: 2rem; font-weight: 500; line-height: 1.
 footer { color: var(--muted); margin-top: 2.5rem; font-size: .875rem; }
 @media (max-width: 36rem) {
   .page { width: calc(100% - 2.25rem); }
-  header { display: grid; }
+  header { display: grid; justify-content: stretch; }
   .site-nav { margin: 1rem 0 1.25rem; }
 }
