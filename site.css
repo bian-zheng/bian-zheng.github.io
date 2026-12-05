@@ -14,7 +14,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; font: 1.125rem/1.65 'STIX Two Text', Georgia, serif; }
-.page { width: min(48rem, calc(100% - 3rem)); margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) 0; }
+.page { width: min(42rem, calc(100% - 3rem)); margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) 0; }
 header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .35rem 1.5rem; }
 .name { margin: 0; font-size: clamp(2.6rem, 6vw, 3.8rem); font-weight: 400; letter-spacing: -.02em; line-height: 1.15; }
 .name span { display: inline-block; }
@@ -28,7 +28,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .site-nav a:hover { border-color: #a3baa8; }
 .site-nav a[aria-current="page"] { border-color: currentColor; font-weight: 600; }
 .portrait { display: block; width: 100%; height: auto; margin-bottom: 1.35rem; }
-p { max-width: 63ch; margin: .8rem 0; }
+p { margin: .8rem 0; }
 .profiles { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 1.2rem; }
 main h1 { margin: 0 0 1.2rem; font-size: 2rem; font-weight: 500; line-height: 1.2; }
 .works { list-style: none; padding: 0; margin: 0; }
