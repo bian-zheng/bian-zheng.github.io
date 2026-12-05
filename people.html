@@ -7,23 +7,33 @@
   <title>People · 卞政 BIAN, Zheng</title>
   <link rel="stylesheet" href="site.css">
   <style>
-    .paper-note {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      align-items: start;
-      gap: 1.5rem;
-      margin: 1.2rem 0;
-    }
-    .paper-note p { margin: 0; }
+    .paper-note { margin: 1.2rem 0; }
     .paper-excerpt {
       display: block;
-      padding: .35rem;
+      margin: .75rem 0 0;
+      padding: .75rem;
       border: 1px solid #dce3dd;
+      color: inherit;
       cursor: zoom-in;
+      text-decoration: none;
     }
-    .paper-excerpt img { display: block; width: 100%; height: auto; }
-    @media (max-width: 40rem) {
-      .paper-note { grid-template-columns: 1fr; gap: .8rem; }
+    .paper-excerpt img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1356 / 102;
+      object-fit: cover;
+      object-position: bottom;
+    }
+    .dedication-text { display: none; }
+    @media (max-width: 44rem) {
+      .paper-excerpt img { display: none; }
+      .dedication-text {
+        display: block;
+        color: #202721;
+        font-style: italic;
+        line-height: 1.45;
+      }
     }
   </style>
 </head>
@@ -55,11 +65,11 @@
         <p>During my postdoc at Clarkson University, I worked with
           <a href="https://sites.google.com/cornell.edu/erik-bollt/">Erik Bollt</a>
           on <a href="https://arxiv.org/abs/2503.20035">information flow in dynamical systems</a>.
-          His kindness to all, dedication to mathematics, and enthusiasm for life
+          I dedicated our paper to his memory. His kindness to all, dedication to mathematics, and enthusiasm for life
           continue to inspire me.</p>
-        <a class="paper-excerpt" href="bollt-dedication.webp">
-          <img src="bollt-dedication.webp" width="1356" height="800"
-            alt="Enlarge the excerpt from The problem of infinite information flow, by Zheng Bian and Erik M. Bollt. Dedication: I dedicate this paper to the memory of my coauthor, Professor Erik Bollt, whose kindness to all, dedication to mathematics, and enthusiasm for life continue to inspire me.">
+        <a class="paper-excerpt" href="bollt-dedication.webp" aria-label="Open the full excerpt from The problem of infinite information flow" aria-describedby="erik-dedication">
+          <img src="bollt-dedication.webp" width="1356" height="102" alt="">
+          <span class="dedication-text" id="erik-dedication">I dedicate this paper to the memory of my coauthor, Professor Erik Bollt, whose kindness to all, dedication to mathematics, and enthusiasm for life continue to inspire me.</span>
         </a>
       </div>
       <p>A planned postdoc with
