@@ -131,7 +131,7 @@
     </main>
     <footer><time datetime="2026-12-17">v20261217</time></footer>
   </div>
-  <dialog id="dedication" aria-label="Thesis dedication">
+  <dialog id="dedication" aria-label="Dedication">
     <button type="button" aria-label="Close" autofocus>×</button>
     <img alt="">
   </dialog>
@@ -143,15 +143,15 @@
         msc: 'I dedicate this thesis to my beloved parents, who have taught me to be brave, resilient, and consistent. Zheng Bian. London, 14 September 2018.',
         phd: 'to my beloved family. para minha amada família.'
       };
-      for (const link of document.querySelectorAll('.paper-excerpt.msc, .paper-excerpt.phd')) {
+      for (const link of document.querySelectorAll('.paper-excerpt')) {
         link.setAttribute('aria-haspopup', 'dialog');
         link.addEventListener('click', event => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
-          const degree = link.classList.contains('msc') ? 'msc' : 'phd';
+          const translation = link.matches('.msc') ? translations.msc : link.matches('.phd') ? translations.phd : '';
           image.src = link.href;
-          image.className = degree;
-          image.alt = link.querySelector('.dedication-text').innerText + ' ' + translations[degree];
+          image.classList.toggle('phd', link.matches('.phd'));
+          image.alt = [link.querySelector('.dedication-text').innerText, translation].filter(Boolean).join(' ');
           viewer.showModal();
         });
       }
