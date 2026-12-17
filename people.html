@@ -25,7 +25,42 @@
       object-fit: cover;
       object-position: bottom;
     }
+    .paper-excerpt.msc img { aspect-ratio: 2622 / 396; object-position: top; }
+    .paper-excerpt.phd img {
+      width: min(100%, 13rem);
+      margin: auto;
+      aspect-ratio: 838 / 136;
+      object-position: top;
+    }
     .dedication-text { display: none; }
+    #dedication {
+      padding: 0;
+      border: 0;
+      max-width: 96vw;
+      max-height: 96vh;
+      background: white;
+    }
+    #dedication::backdrop { background: rgb(12 20 14 / 68%); }
+    #dedication button {
+      display: block;
+      margin-left: auto;
+      width: 2.75rem;
+      height: 2.75rem;
+      font: 1.6rem/1 system-ui, sans-serif;
+      color: var(--forest-green);
+      background: white;
+      border: none;
+      cursor: pointer;
+    }
+    #dedication button:focus-visible { outline-offset: -4px; }
+    #dedication img {
+      display: block;
+      width: auto;
+      max-width: min(96vw, 75rem);
+      max-height: calc(96vh - 3.5rem);
+      margin: 0 auto .75rem;
+    }
+    #dedication img.phd { max-width: min(96vw, 31rem); }
     @media (max-width: 44rem) {
       .paper-excerpt img { display: none; }
       .dedication-text {
@@ -34,6 +69,13 @@
         font-style: italic;
         line-height: 1.45;
       }
+      .dedication-text:lang(zh) {
+        font-family: 'Songti SC', SimSun, 'Noto Serif CJK SC', serif;
+        font-style: normal;
+        line-height: 1.65;
+      }
+      .signature { display: block; text-align: right; margin-top: .5rem; }
+      .phd .dedication-text { text-align: center; }
     }
   </style>
 </head>
@@ -55,17 +97,25 @@
         got me interested in fractals when I was an undergraduate at Vassar College.
         I explored fractals further at Imperial College London, where
         <a href="https://www.researchgate.net/scientific-contributions/Trevor-Clark-2035373291">Trevor&nbsp;Clark</a>
-        supervised my MSc thesis on Feigenbaum Julia sets.</p>
+        supervised my <a href="zheng-bian-msc-thesis.pdf">MSc thesis</a> on Feigenbaum Julia sets.</p>
+      <a class="paper-excerpt msc" href="msc-dedication.png" aria-label="Open the MSc dedication in Chinese and English" aria-describedby="msc-text">
+        <img src="msc-dedication.png" width="2622" height="396" alt="">
+        <span class="dedication-text" id="msc-text" lang="zh-Hans">谨以此文献给我深爱的父母，他们教会了我做一个勇敢、不屈、始终如一的人。<span class="signature">卞政<br>二〇一八年九月十四日，于伦敦</span></span>
+      </a>
       <p>At Imperial, <a href="https://profiles.imperial.ac.uk/jsw.lamb">Jeroen Lamb</a>
         introduced me to ergodic theory. Through his course I met
         <a href="https://cemeai.icmc.usp.br/tiago/">Tiago Pereira</a>.
         I joined Tiago at the ICMC-USP in São Carlos, where he and
-        Jeroen supervised my PhD on the ergodic theory of network dynamics.</p>
+        Jeroen supervised my <a href="zheng-bian-phd-thesis.pdf">PhD thesis</a> on the ergodic theory of network dynamics.</p>
+      <a class="paper-excerpt phd" href="phd-dedication.png" aria-label="Open the PhD dedication in Chinese, English and Portuguese" aria-describedby="phd-text">
+        <img src="phd-dedication.png" width="838" height="136" alt="">
+        <span class="dedication-text" id="phd-text" lang="zh-Hans">致我深爱的家人</span>
+      </a>
       <div class="paper-note">
         <p>During my postdoc at Clarkson University, I worked with
           <a href="https://sites.google.com/cornell.edu/erik-bollt/">Erik Bollt</a>
           on information flow in dynamical systems.
-          Our paper is dedicated to his memory.</p>
+          <a href="https://arxiv.org/abs/2503.20035">Our paper</a> is dedicated to his memory.</p>
         <a class="paper-excerpt" href="bollt-dedication.webp" aria-label="Open the full excerpt from The problem of infinite information flow" aria-describedby="erik-dedication">
           <img src="bollt-dedication.webp" width="1356" height="102" alt="">
           <span class="dedication-text" id="erik-dedication">I dedicate this paper to the memory of my coauthor, Professor Erik Bollt, whose kindness to all, dedication to mathematics, and enthusiasm for life continue to inspire me.</span>
@@ -79,7 +129,36 @@
         Applied Mathematics at IME-USP in São Paulo as an assistant professor.
         Now I’m back at Imperial on research leave from USP.</p>
     </main>
-    <footer><time datetime="2026-12-05">v20261205</time></footer>
+    <footer><time datetime="2026-12-17">v20261217</time></footer>
   </div>
+  <dialog id="dedication" aria-label="Thesis dedication">
+    <button type="button" aria-label="Close" autofocus>×</button>
+    <img alt="">
+  </dialog>
+  <script>
+    const viewer = document.querySelector('#dedication');
+    if (typeof viewer.showModal === 'function') {
+      const image = viewer.querySelector('img');
+      const translations = {
+        msc: 'I dedicate this thesis to my beloved parents, who have taught me to be brave, resilient, and consistent. Zheng Bian. London, 14 September 2018.',
+        phd: 'to my beloved family. para minha amada família.'
+      };
+      for (const link of document.querySelectorAll('.paper-excerpt.msc, .paper-excerpt.phd')) {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          const degree = link.classList.contains('msc') ? 'msc' : 'phd';
+          image.src = link.href;
+          image.className = degree;
+          image.alt = link.querySelector('.dedication-text').innerText + ' ' + translations[degree];
+          viewer.showModal();
+        });
+      }
+      viewer.addEventListener('click', event => {
+        if (event.target === viewer || event.target.closest('button')) viewer.close();
+      });
+    }
+  </script>
 </body>
 </html>
